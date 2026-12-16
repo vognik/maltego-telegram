@@ -18,48 +18,45 @@
 
 # Features
 
-## Sticker and emoji pack owners
+## Sticker and custom emoji pack owners
 
 <h1 align="left">
   <img src="static/stickers.png" alt="maltego-telegram"></a>
   <br>
 </h1>
 
-Sticker and custom emoji packs can provide another way to identify their creators.
-- Identify the account associated with a pack’s creation.
-- Resolve the creator’s profile when accessible.
-- Map the connection between the pack and its creator in Maltego.
+Identify the accounts behind sticker and custom emoji packs and retrieve their profiles when available. If a channel uses its own branded stickers or emoji, the pack owner may be the channel owner, an administrator, or another member of the team.
 
-A creator’s account can provide a link between otherwise unrelated packs.
-
-## Similar channels
+## The real IP behind a Telegram profile
 
 <h1 align="left">
-  <img src="https://github.com/user-attachments/assets/87ff0649-3b8f-4e7c-85a7-1a5451230a6f" alt="maltego-telegram"></a>
+  <img src="static/ip.png" alt="maltego-telegram"></a>
   <br>
 </h1>
 
-Telegram displays related channels as a list. Mapping these recommendations in Maltego makes their connections easier to explore.
+Telegram enables peer-to-peer calls between contacts by default. With a single click, you can uncover the real IP address of a profile behind a direct call.
 
-- Retrieve channel recommendations through the Telegram API.
-- Display channels as entities connected by recommendation links.
-- Expand the graph to identify groups of related channels.
+## The sender’s OS from images without metadata
 
-Expand recommendations from multiple channels to find shared connections.
+<h1 align="left">
+  <img src="static/os.png" alt="maltego-telegram"></a>
+  <br>
+</h1>
 
-## Profiles linked to a channel
+Telegram uses different image encoders across operating systems. Each encoder leaves distinctive compression patterns that can help identify the sender’s OS, even after all image metadata has been removed.
+
+Combined with publication timestamps, these findings can help build a behavioral profile of the sender, revealing which devices they use, when they use them, and providing clues about their likely time zone.
+
+## The profiles behind forwarded messages, even with «Nobody» selected
 
 <h1 align="left">
   <img src="https://github.com/user-attachments/assets/6f2d875a-c0d1-48da-b5c2-82a5912c1c71" alt="maltego-telegram"></a>
   <br>
 </h1>
 
-Forwarded messages may contain references to their original authors. These can reveal personal profiles associated with a channel.
-- Inspect forwarding metadata for references to user accounts.
-- Resolve accessible author profiles.
-- Connect those profiles to the channel in Maltego.
+Discover personal accounts associated with a channel through forwarded messages. When Telegram preserves a reference to the original author, their profile can be retrieved and linked to the channel.
 
-Older forwards may retain author links after privacy settings change.
+Older messages may retain author references even after privacy settings change.
 
 ## Deleted posts and archived content
 
@@ -68,15 +65,11 @@ Older forwards may retain author links after privacy settings change.
   <br>
 </h1>
 
-Telegram assigns sequential numeric IDs to channel messages. Gaps in the sequence can help locate potentially deleted posts.
-- Detect missing IDs in a channel’s message history.
-- Check public Telegram archives for matching channel and post IDs.
-
-Archived copies may include the original text, media, and publication date.
+Detect gaps in a channel’s message history that may indicate deleted posts. Check public Telegram archives for matching records and retrieve the original text, media, and publication date when available.
 
 ---
 
-There’s more to explore. Browse the [full collection of Transforms](https://github.com/vognik/maltego-telegram/tree/main/transforms) for additional capabilities.
+With over 20 Transforms available, there’s plenty more to explore. Browse the [full collection](https://github.com/vognik/maltego-telegram/tree/main/transforms) for additional capabilities.
 
 # Install
 
